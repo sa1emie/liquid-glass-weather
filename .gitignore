@@ -1,0 +1,9 @@
+# Generated per-machine wallpaper texture (the glass samples your own wallpaper)
+glass.widget/bg.jpg
+weather.widget/bg.jpg
+
+# Local caches / overrides
+*.cache
+.last-run
+wallpaper.path
+.DS_Store
