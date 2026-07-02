@@ -5,7 +5,7 @@ set -u
 CONFIG_DIR="$HOME/.config/weather-widget"
 LOC="$CONFIG_DIR/location.cache"
 POINTS="$CONFIG_DIR/points.cache"
-UA="liquid-glass-weather/1.0"
+UA="weather-widget/1.0 (personal)"
 mkdir -p "$CONFIG_DIR"
 
 err() { printf '{"error":"%s","detail":%s}\n' "$1" "${2:-null}"; exit 0; }
@@ -42,8 +42,8 @@ if [[ ! -s "$POINTS" ]] || [[ "$LOCATION_CHANGED" == "1" ]] || /usr/bin/find "$P
   HOURLY_URL=$(printf '%s' "$PR" | /usr/bin/jq -r '.properties.forecastHourly // empty')
   [[ -n "$HOURLY_URL" ]] || err "no_grid" "$(printf '%s' "$PR" | /usr/bin/jq -c '. // {}' | /usr/bin/head -c 200)"
 
-  # Reverse-geocode for a colloquial city name (Nominatim picks "Arlington" over NWS's
-  # "Dalworthington Gardens" which is the legal place name of that lat/lon pocket).
+  # Reverse-geocode for a colloquial city name — Nominatim tends to return the
+  # town people actually say, rather than the legal place name NWS reports.
   NLAT="${LATLON%,*}"; NLON="${LATLON#*,}"
   NOM=$(/usr/bin/curl -sS --max-time 8 -H "User-Agent: $UA" "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${NLAT}&lon=${NLON}&zoom=10")
   PRETTY_CITY=$(printf '%s' "$NOM" | /usr/bin/jq -r '.address.city // .address.town // .address.village // .address.suburb // empty' 2>/dev/null)

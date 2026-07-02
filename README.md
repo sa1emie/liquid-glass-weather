@@ -7,6 +7,8 @@ instead of the usual flat translucent rectangle. Click it and a full forecast pa
 This is the first of a few desktop experiments with Liquid Glass. It ships with the weather widget
 and the small WebGL renderer that does the glass, which any other widget can reuse.
 
+![Liquid Glass weather card](docs/showcase.png)
+
 ## Why WebGL instead of CSS
 
 Search "liquid glass on the web" and you mostly get SVG displacement filters run through
@@ -30,10 +32,10 @@ the shader maps it to wherever each card sits on screen so the glass lines up wi
 | Widget | Role |
 |---|---|
 | `glass.widget` | One shared WebGL renderer. Draws the glass under every registered card in a single GL context, and prepares `bg.jpg` (the wallpaper texture). |
-| `weather.widget` | The weather card plus a click-to-open forecast panel. Registers its card with the shared renderer; renders its own glass for the expanded panel. |
+| `weather.widget` | The weather card plus a click-to-open forecast panel. Pure DOM — it registers the card and the expand panel with the shared renderer and owns no WebGL itself. |
 
-A widget opts in by pushing `{ getEl, radius }` onto `window.__glassRects`. Adding glass to another
-widget is a few lines.
+A widget opts in by pushing `{ getEl, radius }` onto `window.__glassRects` (and onto
+`window.__glassModalRects` for an expand panel). Adding glass to another widget is a few lines.
 
 ## Data
 
