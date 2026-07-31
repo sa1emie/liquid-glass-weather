@@ -3,7 +3,7 @@
 import { css, React } from "uebersicht";
 
 const WDIR = "$HOME/Library/Application Support/Übersicht/widgets/weather.widget";
-export const command = `bash '${WDIR}/fetch.sh'`;
+export const command = `bash "${WDIR}/fetch.sh"`;
 export const refreshFrequency = 15 * 60 * 1000;
 
 function iconFor(cond, isDay) {
